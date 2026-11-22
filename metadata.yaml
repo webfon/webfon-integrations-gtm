@@ -1,0 +1,6 @@
+homepage: "https://webfon.io"
+documentation: "https://docs.webfon.io/integrations/gtm"
+versions:
+  # Newest first. sha: the commit that holds the template.tpl to publish (AGENTS.md, Release).
+  - sha: 1772cf52851178968043d7042d82620ed8b3c17c
+    changeNotes: Initial release.
