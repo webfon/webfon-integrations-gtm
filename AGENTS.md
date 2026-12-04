@@ -12,7 +12,8 @@ page set itself is kept, its own callbacks with it), then `injectScript('https:/
 with its URL as cache token (a tag fired again loads it once). Each `on*` callback (one per event of
 webfon-app's `EVENT_HOOKS`) pushes `webfon_<event>` to `dataLayer` with the payload's fields picked by
 name; `message` carries `message_id` and `sender_type` alone, never the text. Its permissions allow
-exactly these: `access_globals` write on `WebfonConfig`, read and write on `dataLayer` (`createQueue`),
+exactly these: `access_globals` read and write on `WebfonConfig` (`setInWindow` without overwrite reads
+it first, write alone fails), read and write on `dataLayer` (`createQueue`),
 `inject_script` on that URL. One field, `providerId`. An event added to the widget needs its callback
 here, a test, and a row in `README.md` and the docs page.
 
