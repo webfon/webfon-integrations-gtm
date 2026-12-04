@@ -2,7 +2,5 @@ homepage: "https://webfon.io"
 documentation: "https://docs.webfon.io/integrations/gtm"
 versions:
   # Newest first. sha: the commit that holds the template.tpl to publish (AGENTS.md, Release).
-  - sha: 3b1eb8f146c39dbf3ba59021733ef275afb50595
-    changeNotes: Pushes the widget's events to the data layer as webfon_* events (open, close, login, logout, conversation started, call answered and ended, message). Adds read and write access to dataLayer.
-  - sha: 1772cf52851178968043d7042d82620ed8b3c17c
+  - sha: f7e8c7ec708e25a448bac9581dbb079ef207a8f4
     changeNotes: Initial release.
