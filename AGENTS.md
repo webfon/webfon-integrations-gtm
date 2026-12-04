@@ -7,10 +7,14 @@ users; Issues must stay on (the gallery links to them).
 
 ## What the tag does
 
-`template.tpl`'s sandboxed code: `setInWindow('WebfonConfig', {providerId}, false)` (a config the page
-set itself is kept), then `injectScript('https://assets.webfon.io/sdk.js')` with its URL as cache token (a
-tag fired again loads it once). Its permissions allow exactly these: `access_globals` write on
-`WebfonConfig`, `inject_script` on that URL. One field, `providerId`.
+`template.tpl`'s sandboxed code: `setInWindow('WebfonConfig', {providerId, on*}, false)` (a config the
+page set itself is kept, its own callbacks with it), then `injectScript('https://assets.webfon.io/sdk.js')`
+with its URL as cache token (a tag fired again loads it once). Each `on*` callback (one per event of
+webfon-app's `EVENT_HOOKS`) pushes `webfon_<event>` to `dataLayer` with the payload's fields picked by
+name; `message` carries `message_id` and `sender_type` alone, never the text. Its permissions allow
+exactly these: `access_globals` write on `WebfonConfig`, read and write on `dataLayer` (`createQueue`),
+`inject_script` on that URL. One field, `providerId`. An event added to the widget needs its callback
+here, a test, and a row in `README.md` and the docs page.
 
 No member identity: anything a GTM container holds is public, so nothing here can sign a member in.
 A site with its own backend recognises members by member synchronization (docs.webfon.io
